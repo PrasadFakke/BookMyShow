@@ -18,14 +18,14 @@ const bookingsReport  = document.getElementById('bookingsReport');
 
 // ---------- AUTH HELPERS ----------
 function getAuthHeaders() {
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     return {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${token}`
     };
 }
 function getUserIdFromToken() {
-    const token = localStorage.getItem('token');
+    const token = sessionStorage.getItem('token');
     if (!token) return null;
     try {
         const payload = JSON.parse(atob(token.split('.')[1]));
@@ -60,7 +60,7 @@ loginForm.addEventListener('submit', async e => {
         });
         const data = await res.json();
         if (res.ok) {
-            localStorage.setItem('token', data.token);
+            sessionStorage.setItem('token', data.token);
             checkAuth();
         } else {
             loginError.textContent = data.message || 'Login failed';
@@ -73,7 +73,7 @@ loginForm.addEventListener('submit', async e => {
 // ---------- LOGOUT ----------
 logoutBtn.addEventListener('click', () => {
     if (confirm('Are you sure you want to logout?')) {
-        localStorage.removeItem('token');
+        sessionStorage.removeItem('token');
         showLogin();
         loginForm.reset();
         loginError.textContent = '';
@@ -82,7 +82,7 @@ logoutBtn.addEventListener('click', () => {
 
 // ---------- CHECK AUTH ----------
 function checkAuth() {
-    if (localStorage.getItem('token') && getUserIdFromToken()) {
+    if (sessionStorage.getItem('token') && getUserIdFromToken()) {
         showDashboard();
     } else {
         showLogin();
