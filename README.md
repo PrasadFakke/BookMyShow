@@ -2,9 +2,9 @@
 
 A full-stack movie booking web application developed as part of a DBMS project. Users can securely log in, browse available movies and shows, book tickets, view their bookings, and access booking reports. The application uses a Node.js backend with MongoDB Atlas for data storage.
 
-## 🚀 Live Demo
+## 🚀 Live Demo: 🌐 https://dbms-project-zeta-rosy.vercel.app/ 
 
-🌐 https://dbms-project-zeta-rosy.vercel.app/
+<img width="1882" height="902" alt="image" src="https://github.com/user-attachments/assets/455c0e24-a1d6-4ed4-8ea0-768c7b88ce93" />
 
 ## 🔑 Demo Login
 
